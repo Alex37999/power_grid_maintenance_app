@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
+import 'package:practice_one/screens/first-screen/first_page.dart';
 import 'package:practice_one/widgets/custom_textfield.dart';
 
 import '../../widgets/common_button.dart';
@@ -16,40 +17,64 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   late AnimationController _sheetController;
 
+
+  late Animation<double> _sheetAnimation;
+
+
   @override
   void initState() {
     super.initState();
 
     _sheetController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 600),
-      reverseDuration: const Duration(milliseconds: 400),
+      duration: const Duration(milliseconds: 3600), // 👈 slower
+      reverseDuration: const Duration(milliseconds: 1600),
     );
 
-    Future.delayed(const Duration(seconds: 3), () {
+    _sheetAnimation = CurvedAnimation(
+      parent: _sheetController,
+      curve: Curves.easeOutCubic,       // 👈 smooth opening
+      reverseCurve: Curves.easeInCubic, // 👈 smooth closing
+    );
+
+    Future.delayed(const Duration(seconds: 2), () {
       ShowBookingAcceptedSheet(context);
     });
   }
 
-  void ShowBookingAcceptedSheet (BuildContext context) {
-
+  void ShowBookingAcceptedSheet(BuildContext context) {
     showModalBottomSheet(
-
-      // 👇 IMPORTANT
-      isDismissible: false, // disables tap outside
-      enableDrag: false,    // disables swipe down
       context: context,
+      isDismissible: false,
+      enableDrag: false,
       barrierColor: Colors.transparent,
       backgroundColor: Colors.transparent,
       isScrollControlled: true,
-      //showDragHandle: true,
       useSafeArea: true,
+
       transitionAnimationController: _sheetController,
-      builder: (context) => ConfirmAddressHotelSheet(),
 
+      builder: (context) {
+        return AnimatedBuilder(
+          animation: _sheetAnimation,
+          child: const ConfirmAddressHotelSheet(),
+          builder: (context, child) {
+            return Transform.translate(
+              offset: Offset(
+                0,
+                (1 - _sheetAnimation.value) * 400, // 👈 slide from bottom
+              ),
+              child: Opacity(
+                opacity: _sheetAnimation.value,
+                child: child,
+              ),
+            );
+          },
+        );
+      },
     );
-
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -58,14 +83,28 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
         width: double.infinity,
         height: double.infinity,
         decoration: BoxDecoration(
-          color: Colors.blueAccent
+          color: Color.fromRGBO(0,150,252,1)
         ),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(100,180, 0 ,0),
-          child: Text('Demo Splash', style: TextStyle(
-            color: Colors.white,
-            fontSize: 32
-          ),),
+          padding: const EdgeInsets.fromLTRB(0,0, 0 ,0),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              SizedBox(height: 96,),
+              Image.asset('assets/images/logo.png', height: 100, width: 100),
+              SizedBox(height: 16,),
+              Text('SCUBE', style: TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.w600
+              ),),
+              Text('Control & Monitoring System', style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600
+              ),),
+            ],
+          ),
         ),
       ),
     );
@@ -88,7 +127,7 @@ class _ConfirmAddressHotelSheetState extends State<ConfirmAddressHotelSheet> {
   Widget build(BuildContext context) {
     return Container(
         clipBehavior: Clip.none,
-        height: 540,
+        height: 450,
         width: MediaQuery.of(context).size.width,
         decoration: BoxDecoration(
           color: Colors.white,
@@ -110,23 +149,25 @@ class _ConfirmAddressHotelSheetState extends State<ConfirmAddressHotelSheet> {
             //   ),
             // ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 32),
 
 
             Text('Login', style: TextStyle(
 
-                fontSize: 22,
+                fontSize: 24,
 
-                fontWeight: FontWeight.w500
+                fontWeight: FontWeight.w700
 
             ),),
+
+            const SizedBox(height: 16),
 
             Padding(
               padding: const EdgeInsets.all(12.0),
               child: CustomTextField(
                 hint: 'Username',
                 color1: Colors.black,
-                color2: Colors.grey,
+                color2: Color.fromRGBO(94, 94, 94, 1),
               ),
             ),
 
@@ -145,10 +186,11 @@ class _ConfirmAddressHotelSheetState extends State<ConfirmAddressHotelSheet> {
 
                     });
                   },
-                  child: flag? Icon(Icons.visibility_off_outlined) :  Icon(Icons.visibility_outlined)
+                  child: flag? Icon(Icons.visibility_off_outlined, color: Color.fromRGBO(130, 121, 122, 1,)) :
+                  Icon(Icons.visibility_outlined, color: Color.fromRGBO(130, 121, 122, 1,))
                 ),
                 color1: Colors.black,
-                color2: Colors.grey,
+                color2: Color.fromRGBO(94, 94, 94, 1),
               ),
             ),
 
@@ -185,12 +227,17 @@ class _ConfirmAddressHotelSheetState extends State<ConfirmAddressHotelSheet> {
             //   ),
             // ),
 
+            SizedBox(height: 10),
+
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Align(
                 alignment: Alignment.centerRight,
                 child: Text('Forgot Password?',style: TextStyle(
                   decoration: TextDecoration.underline,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  color: Color.fromRGBO(94, 94, 94, 1)
                 ),),
               ),
             ),
@@ -201,33 +248,42 @@ class _ConfirmAddressHotelSheetState extends State<ConfirmAddressHotelSheet> {
             //     thickness: 1,
             //   ),
             // ),
+            SizedBox(height: 22),
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
               child: GradientButton(
                 text: 'Login',
                 onPressed: () {
-                  //Get.to(()=>UserNavBar());
+                  Get.to(()=>FirstPage());
                   //formOnSubmit();
                 },
               ),
             ),
+
+            SizedBox(height: 8),
 
             Row(
 
               mainAxisAlignment: MainAxisAlignment.center,
 
               children: [
-                Text("Don't have an account?", style: const TextStyle(
-                  fontSize: 15,
+                Text("Don't have any account?", style: const TextStyle(
+                  fontSize: 14,
                   fontWeight: FontWeight.w500,
-                  color: Colors.grey,
+                  color: Color.fromRGBO(154, 169, 188, 1),
+
                 ),),
-                //SizedBox(width: 2,),
+                SizedBox(width: 5,),
                 TextButton(
                   onPressed: () {
                     //Get.to(()=> SelectRoleScreen());
                   },
+                  style: TextButton.styleFrom(
+                    padding: EdgeInsets.zero,          // 👈 removes gap
+                    minimumSize: Size.zero,            // 👈 removes min size
+                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  ),
                   child: ShaderMask(
                     shaderCallback: (bounds) =>
                         const LinearGradient(

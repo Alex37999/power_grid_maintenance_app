@@ -14,15 +14,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Flutter Demo',
       theme: ThemeData(
 
         //colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
       //home: const MyHomePage(title: 'Flutter Demo Home Page'),
-      //home: const SplashScreen(),
+      home: const SplashScreen(),
       //home: const FirstPage(),
-      home: const SecondPage(),
+      //home: const SecondPage(),
     );
   }
 }

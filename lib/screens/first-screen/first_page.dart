@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
@@ -346,44 +347,857 @@ class _FirstPageState extends State<FirstPage> {
                 ),
                 SizedBox(height: 20,),
 
-                Stack(
+                Obx(()=> hour.value==11
+                    ? Stack(
                   children: [
                     Container(
-                      height: 100,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        //color: Colors.white
-                        gradient: LinearGradient(
+                        height: 90,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          //color: Colors.white
+                            gradient: LinearGradient(
 
-                            colors: [
-                              Color.fromRGBO(46, 99, 247, 1),
-                              Color.fromRGBO(185, 130, 217, 1),
-                            ]
+                                colors: [
+                                  Color.fromRGBO(46, 99, 247, 1),
+                                  Color.fromRGBO(185, 130, 217, 1),
+                                ]
+                            ),
+                            borderRadius: BorderRadius.circular(10)
                         ),
-                        borderRadius: BorderRadius.circular(10)
-                      ),
-                      child: Obx(()=>Align(
-                          alignment: Alignment.center,
-                          child: min.value==2 ? Text('1') : min.value==3? Text('2') : Text('3')
-                      ),)
+                        // child: Obx(()=>Align(
+                        //     alignment: Alignment.center,
+                        //     child: min.value==2 ? Text('1') : min.value==3? Text('2') : Text('3')
+                        // ),)
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            SizedBox(width: 138,),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 8,),
+                                  //Expanded(child: SizedBox()),
+                                  Text('26 MPH / NW', style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+                                  SizedBox(height: 1,),
+                                  Text('Wind Speed & Direction', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.1,
+                                  )),
+                                  SizedBox(height: 5,),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 30.0),
+                                    child: Image.asset('assets/images/Ellipse.png', scale: 4),
+                                  ),
+
+                                  SizedBox(height: 5,),
+
+                                  Row(
+                                    children: [
+                                      Text('15.20', style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+                                      SizedBox(width: 5,),
+                                      Text('w/m²', style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+
+                                    ],
+                                  ),
+
+                                  SizedBox(height: 3,),
+
+                                  Text('Effective Irradiation', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+
+
+
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 16),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 5.0),
+                              child: Image.asset('assets/images/cloud.png', scale: 8.5),
+                            ),
+                            SizedBox(width: 12),
+                          ],
+                        )
 
                     ),
                     Container(
-                      height: 100,
-                      width: 150,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        color: Colors.white
-                      ),
-                      child: Align(
+                        height: 90,
+                        width: 142,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white
+                        ),
+                        // child: Align(
+                        //
+                        //   child: Text("1", style: TextStyle(
+                        //
+                        //   ),),
+                        // ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left:9.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 9,),
+                                  Row(
+                                    children: [
+                                      Text('17', style: TextStyle(
+                                          color: Color.fromRGBO(0, 150, 252, 1),
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w600
 
-                        child: Text("1", style: TextStyle(
+                                      )),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4.0),
+                                        child: Text('°C', style: TextStyle(
+                                            color: Color.fromRGBO(0, 150, 252, 1),
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400
 
-                        ),),
-                      ),
+                                        )),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 9,),
+                                  Text('Module', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                  SizedBox(height: 3,),
+                                  Text('Temperature', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                ],
+                              ),
+                            ),
+                            //Image.asset('assets/images/blue_meter.png', height: 80, width : 60,)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4.0),
+                              child: SvgPicture.asset(
+                                'assets/images/bluee_meter.svg',
+                                height: 80,
+                                width: 40,              // 👈 force smaller width
+                                fit: BoxFit.fitHeight,  // 👈 important
+                              ),
+                            ),
+                          ],
+                        )
                     )
                   ],
-                ),
+                ) :  hour.value==12
+                    ? Stack(
+                  children: [
+                    Container(
+                        height: 90,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          //color: Colors.white
+                            gradient: LinearGradient(
+
+                                colors: [
+                                  Color.fromRGBO(46, 99, 247, 1),
+                                  Color.fromRGBO(185, 130, 217, 1),
+                                ]
+                            ),
+                            borderRadius: BorderRadius.circular(10)
+                        ),
+                        // child: Obx(()=>Align(
+                        //     alignment: Alignment.center,
+                        //     child: min.value==2 ? Text('1') : min.value==3? Text('2') : Text('3')
+                        // ),)
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            SizedBox(width: 138,),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 8,),
+                                  //Expanded(child: SizedBox()),
+                                  Text('26 MPH / NW', style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+                                  SizedBox(height: 1,),
+                                  Text('Wind Speed & Direction', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.1,
+                                  )),
+                                  SizedBox(height: 5,),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 30.0),
+                                    child: Image.asset('assets/images/Ellipse.png', scale: 4),
+                                  ),
+
+                                  SizedBox(height: 5,),
+
+                                  Row(
+                                    children: [
+                                      Text('15.20', style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+                                      SizedBox(width: 5,),
+                                      Text('w/m²', style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+
+                                    ],
+                                  ),
+
+                                  SizedBox(height: 3,),
+
+                                  Text('Effective Irradiation', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+
+
+
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 16),
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 2.0),
+                              child: Image.asset('assets/images/sun.png', scale: 8.5),
+                            ),
+                            SizedBox(width: 12),
+                          ],
+                        )
+
+                    ),
+                    Container(
+                        height: 90,
+                        width: 142,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white
+                        ),
+                        // child: Align(
+                        //
+                        //   child: Text("1", style: TextStyle(
+                        //
+                        //   ),),
+                        // ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left:9.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 9,),
+                                  Row(
+                                    children: [
+                                      Text('30', style: TextStyle(
+                                          color: Color.fromRGBO(0, 150, 252, 1),
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w600
+
+                                      )),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4.0),
+                                        child: Text('°C', style: TextStyle(
+                                            color: Color.fromRGBO(0, 150, 252, 1),
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400
+
+                                        )),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 9,),
+                                  Text('Module', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                  SizedBox(height: 3,),
+                                  Text('Temperature', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                ],
+                              ),
+                            ),
+                            //Image.asset('assets/images/blue_meter.png', height: 80, width : 60,)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4.0),
+                              child: SvgPicture.asset(
+                                'assets/images/reed_meter.svg',
+                                height: 80,
+                                width: 40,              // 👈 force smaller width
+                                fit: BoxFit.fitHeight,  // 👈 important
+                              ),
+                            ),
+                          ],
+                        )
+                    )
+                  ],
+                ) :  hour.value==14 && min.value>=30 || hour.value == 15 && min.value<=30
+                    ? Stack(
+                  children: [
+                    Container(
+                        height: 90,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          //color: Colors.white
+                            gradient: LinearGradient(
+
+                                colors: [
+                                  Color.fromRGBO(46, 99, 247, 1),
+                                  Color.fromRGBO(185, 130, 217, 1),
+                                ]
+                            ),
+                            borderRadius: BorderRadius.circular(10)
+                        ),
+                        // child: Obx(()=>Align(
+                        //     alignment: Alignment.center,
+                        //     child: min.value==2 ? Text('1') : min.value==3? Text('2') : Text('3')
+                        // ),)
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            SizedBox(width: 138,),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 8,),
+                                  //Expanded(child: SizedBox()),
+                                  Text('26 MPH / NW', style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+                                  SizedBox(height: 1,),
+                                  Text('Wind Speed & Direction', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.1,
+                                  )),
+                                  SizedBox(height: 5,),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 30.0),
+                                    child: Image.asset('assets/images/Ellipse.png', scale: 4),
+                                  ),
+
+                                  SizedBox(height: 5,),
+
+                                  Row(
+                                    children: [
+                                      Text('15.20', style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+                                      SizedBox(width: 5,),
+                                      Text('w/m²', style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+
+                                    ],
+                                  ),
+
+                                  SizedBox(height: 3,),
+
+                                  Text('Effective Irradiation', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+
+
+
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 22),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1.0),
+                              child: Image.asset('assets/images/moon.png', height: 60, width :60),
+                            ),
+                            SizedBox(width: 6),
+                          ],
+                        )
+
+                    ),
+                    Container(
+                        height: 90,
+                        width: 142,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white
+                        ),
+                        // child: Align(
+                        //
+                        //   child: Text("1", style: TextStyle(
+                        //
+                        //   ),),
+                        // ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left:9.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 9,),
+                                  Row(
+                                    children: [
+                                      Text('19', style: TextStyle(
+                                          color: Color.fromRGBO(0, 150, 252, 1),
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w600
+
+                                      )),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4.0),
+                                        child: Text('°C', style: TextStyle(
+                                            color: Color.fromRGBO(0, 150, 252, 1),
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400
+
+                                        )),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 9,),
+                                  Text('Module', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                  SizedBox(height: 3,),
+                                  Text('Temperature', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                ],
+                              ),
+                            ),
+                            //Image.asset('assets/images/blue_meter.png', height: 80, width : 60,)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4.0),
+                              child: SvgPicture.asset(
+                                'assets/images/greeen_meter.svg',
+                                height: 80,
+                                width: 40,              // 👈 force smaller width
+                                fit: BoxFit.fitHeight,  // 👈 important
+                              ),
+                            ),
+                          ],
+                        )
+                    )
+                  ],
+                ) : Stack(
+                  children: [
+                    Container(
+                        height: 90,
+                        width: double.infinity,
+                        decoration: BoxDecoration(
+                          //color: Colors.white
+                            gradient: LinearGradient(
+
+                                colors: [
+                                  Color.fromRGBO(46, 99, 247, 1),
+                                  Color.fromRGBO(185, 130, 217, 1),
+                                ]
+                            ),
+                            borderRadius: BorderRadius.circular(10)
+                        ),
+                        // child: Obx(()=>Align(
+                        //     alignment: Alignment.center,
+                        //     child: min.value==2 ? Text('1') : min.value==3? Text('2') : Text('3')
+                        // ),)
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            SizedBox(width: 138,),
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 8,),
+                                  //Expanded(child: SizedBox()),
+                                  Text('26 MPH / NW', style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w600,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+                                  SizedBox(height: 1,),
+                                  Text('Wind Speed & Direction', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.1,
+                                  )),
+                                  SizedBox(height: 5,),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 30.0),
+                                    child: Image.asset('assets/images/Ellipse.png', scale: 4),
+                                  ),
+
+                                  SizedBox(height: 5,),
+
+                                  Row(
+                                    children: [
+                                      Text('15.20', style: TextStyle(
+                                        fontSize: 18,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+                                      SizedBox(width: 5,),
+                                      Text('w/m²', style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w500,
+                                        color: Colors.white,
+                                        height: 1.0,
+                                      )),
+
+                                    ],
+                                  ),
+
+                                  SizedBox(height: 3,),
+
+                                  Text('Effective Irradiation', style: TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w400,
+                                    color: Colors.white,
+                                    height: 1.0,
+                                  )),
+
+
+
+                                ],
+                              ),
+                            ),
+                            SizedBox(width: 22),
+                            Padding(
+                              padding: const EdgeInsets.only(top: 1.0),
+                              child: Image.asset('assets/images/cloud.png', height: 60, width :60),
+                            ),
+                            SizedBox(width: 6),
+                          ],
+                        )
+
+                    ),
+                    Container(
+                        height: 90,
+                        width: 142,
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white
+                        ),
+                        // child: Align(
+                        //
+                        //   child: Text("1", style: TextStyle(
+                        //
+                        //   ),),
+                        // ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(left:9.0),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  SizedBox(height: 9,),
+                                  Row(
+                                    children: [
+                                      Text('17', style: TextStyle(
+                                          color: Color.fromRGBO(0, 150, 252, 1),
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.w600
+
+                                      )),
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 4.0),
+                                        child: Text('°C', style: TextStyle(
+                                            color: Color.fromRGBO(0, 150, 252, 1),
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w400
+
+                                        )),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(height: 9,),
+                                  Text('Module', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                  SizedBox(height: 3,),
+                                  Text('Temperature', style: TextStyle(
+                                      color: Color.fromRGBO(94, 94, 94, 1),
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w500,
+                                      height: 1
+
+                                  )),
+                                ],
+                              ),
+                            ),
+                            //Image.asset('assets/images/blue_meter.png', height: 80, width : 60,)
+                            Padding(
+                              padding: const EdgeInsets.only(right: 4.0),
+                              child: SvgPicture.asset(
+                                'assets/images/bluee_meter.svg',
+                                height: 80,
+                                width: 40,              // 👈 force smaller width
+                                fit: BoxFit.fitHeight,  // 👈 important
+                              ),
+                            ),
+                          ],
+                        )
+                    )
+                  ],
+                ) ),
+
+                // Stack(
+                //   children: [
+                //     Container(
+                //         height: 90,
+                //         width: double.infinity,
+                //         decoration: BoxDecoration(
+                //           //color: Colors.white
+                //             gradient: LinearGradient(
+                //
+                //                 colors: [
+                //                   Color.fromRGBO(46, 99, 247, 1),
+                //                   Color.fromRGBO(185, 130, 217, 1),
+                //                 ]
+                //             ),
+                //             borderRadius: BorderRadius.circular(10)
+                //         ),
+                //         // child: Obx(()=>Align(
+                //         //     alignment: Alignment.center,
+                //         //     child: min.value==2 ? Text('1') : min.value==3? Text('2') : Text('3')
+                //         // ),)
+                //         child: Row(
+                //           mainAxisAlignment: MainAxisAlignment.end,
+                //           children: [
+                //             SizedBox(width: 138,),
+                //             Padding(
+                //               padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                //               child: Column(
+                //                 crossAxisAlignment: CrossAxisAlignment.start,
+                //                 children: [
+                //                   SizedBox(height: 8,),
+                //                   //Expanded(child: SizedBox()),
+                //                   Text('26 MPH / NW', style: TextStyle(
+                //                     fontSize: 18,
+                //                     fontWeight: FontWeight.w600,
+                //                     color: Colors.white,
+                //                     height: 1.0,
+                //                   )),
+                //                   SizedBox(height: 1,),
+                //                   Text('Wind Speed & Direction', style: TextStyle(
+                //                     fontSize: 11,
+                //                     fontWeight: FontWeight.w400,
+                //                     color: Colors.white,
+                //                     height: 1.1,
+                //                   )),
+                //                   SizedBox(height: 5,),
+                //                   Padding(
+                //                     padding: const EdgeInsets.only(left: 30.0),
+                //                     child: Image.asset('assets/images/Ellipse.png', scale: 4),
+                //                   ),
+                //
+                //                   SizedBox(height: 5,),
+                //
+                //                   Row(
+                //                     children: [
+                //                       Text('15.20', style: TextStyle(
+                //                         fontSize: 18,
+                //                         fontWeight: FontWeight.w600,
+                //                         color: Colors.white,
+                //                         height: 1.0,
+                //                       )),
+                //                       SizedBox(width: 5,),
+                //                       Text('w/m²', style: TextStyle(
+                //                         fontSize: 14,
+                //                         fontWeight: FontWeight.w500,
+                //                         color: Colors.white,
+                //                         height: 1.0,
+                //                       )),
+                //
+                //                     ],
+                //                   ),
+                //
+                //                   SizedBox(height: 3,),
+                //
+                //                   Text('Effective Irradiation', style: TextStyle(
+                //                     fontSize: 11,
+                //                     fontWeight: FontWeight.w400,
+                //                     color: Colors.white,
+                //                     height: 1.0,
+                //                   )),
+                //
+                //
+                //
+                //                 ],
+                //               ),
+                //             ),
+                //             SizedBox(width: 16),
+                //             Padding(
+                //               padding: const EdgeInsets.only(bottom: 5.0),
+                //               child: Image.asset('assets/images/cloud.png', scale: 8.5),
+                //             ),
+                //             SizedBox(width: 12),
+                //           ],
+                //         )
+                //
+                //     ),
+                //     Container(
+                //         height: 90,
+                //         width: 142,
+                //         decoration: BoxDecoration(
+                //             borderRadius: BorderRadius.circular(10),
+                //             color: Colors.white
+                //         ),
+                //         // child: Align(
+                //         //
+                //         //   child: Text("1", style: TextStyle(
+                //         //
+                //         //   ),),
+                //         // ),
+                //         child: Row(
+                //           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                //           children: [
+                //             Padding(
+                //               padding: const EdgeInsets.only(left:9.0),
+                //               child: Column(
+                //                 crossAxisAlignment: CrossAxisAlignment.start,
+                //                 children: [
+                //                   SizedBox(height: 9,),
+                //                   Row(
+                //                     children: [
+                //                       Text('17', style: TextStyle(
+                //                           color: Color.fromRGBO(0, 150, 252, 1),
+                //                           fontSize: 24,
+                //                           fontWeight: FontWeight.w600
+                //
+                //                       )),
+                //                       Padding(
+                //                         padding: const EdgeInsets.only(top: 4.0),
+                //                         child: Text('°C', style: TextStyle(
+                //                             color: Color.fromRGBO(0, 150, 252, 1),
+                //                             fontSize: 18,
+                //                             fontWeight: FontWeight.w400
+                //
+                //                         )),
+                //                       ),
+                //                     ],
+                //                   ),
+                //                   SizedBox(height: 9,),
+                //                   Text('Module', style: TextStyle(
+                //                       color: Color.fromRGBO(94, 94, 94, 1),
+                //                       fontSize: 12,
+                //                       fontWeight: FontWeight.w500,
+                //                       height: 1
+                //
+                //                   )),
+                //                   SizedBox(height: 3,),
+                //                   Text('Temperature', style: TextStyle(
+                //                       color: Color.fromRGBO(94, 94, 94, 1),
+                //                       fontSize: 12,
+                //                       fontWeight: FontWeight.w500,
+                //                       height: 1
+                //
+                //                   )),
+                //                 ],
+                //               ),
+                //             ),
+                //             //Image.asset('assets/images/blue_meter.png', height: 80, width : 60,)
+                //             Padding(
+                //               padding: const EdgeInsets.only(right: 4.0),
+                //               child: SvgPicture.asset(
+                //                 'assets/images/bluee_meter.svg',
+                //                 height: 80,
+                //                 width: 40,              // 👈 force smaller width
+                //                 fit: BoxFit.fitHeight,  // 👈 important
+                //               ),
+                //             ),
+                //           ],
+                //         )
+                //     )
+                //   ],
+                // ),
 
 
                 SizedBox(height: 20,),
